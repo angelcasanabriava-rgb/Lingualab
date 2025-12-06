@@ -1,0 +1,369 @@
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+<script type="module">
+	import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+	createChat({
+		webhookUrl: 'https://angelsanabria.app.n8n.cloud/webhook/01f0227a-0d20-4eb7-9442-84c9fce541a9/chat'
+	});
+</script>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LinguaLab – Plataforma de Prácticas Multilingües</title>
+  <meta name="description" content="LinguaLab: plataforma para apoyar a estudiantes internacionales con retos semanales, tutorías y asistencia inteligente." />
+  <style>
+    /* Variables de color */
+    :root{
+      --bg:#E9F6FF; /* azul claro de fondo */
+      --accent:#0a66c2; /* azul intenso para acentos */
+      --black:#0b0b0b; /* negro */
+      --card:#ffffff;
+      --muted:#5b6570;
+      --glass: rgba(255,255,255,0.7);
+      --radius:14px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* Reset simple */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      background: linear-gradient(180deg,var(--bg), #f7fbff);
+      color:var(--black);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:24px;
+      display:flex;
+      justify-content:center;
+    }
+
+    /* Contenedor principal */
+    .container{
+      width:100%;
+      max-width:1100px;
+      background:transparent;
+    }
+
+    /* Sección Hero */
+    /* Sección Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:center;
+      margin-bottom:28px;
+    }
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+    }
+
+    .hero-card{
+      background:linear-gradient(135deg, rgba(255,255,255,0.85), rgba(255,255,255,0.5));
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow: 0 8px 30px rgba(10,102,194,0.06);
+      backdrop-filter: blur(6px);
+    }
+
+    h1{font-size:28px;margin-bottom:8px;color:var(--black)}
+    .subtitle{color:var(--muted);margin-bottom:18px}
+
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:10px;
+      background:var(--accent);color:white;border:0;cursor:pointer;font-weight:600;text-decoration:none;
+      box-shadow:0 6px 18px rgba(10,102,194,0.18);transition:transform .14s ease,box-shadow .14s ease;
+    }
+    .btn.secondary{background:transparent;color:var(--accent);border:2px solid var(--accent);box-shadow:none}
+    .btn:active{transform:translateY(1px)}
+
+    /* Tarjeta lateral de resumen */
+    .summary{
+      background:var(--card);
+      border-radius:12px;padding:18px;box-shadow:0 8px 22px rgba(12,22,34,0.06);
+    }
+    .summary h3{margin-bottom:6px}
+    .pill{display:inline-block;padding:6px 10px;background:var(--bg);border-radius:999px;color:var(--accent);font-weight:600}
+
+    /* Sección ¿Qué es LinguaLab? */
+    .section{margin:28px 0}
+    .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    @media (max-width:980px){.card-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:560px){.card-grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(8,28,52,0.04)}
+
+    /* Actividades y beneficios - tarjetas grandes */
+    .features{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    @media(max-width:800px){.features{grid-template-columns:1fr}}
+    .feature{
+      padding:18px;background:linear-gradient(180deg,#ffffff,#f8fbff);border-radius:12px;display:flex;gap:12px;align-items:flex-start;
+      transition:transform .18s ease,box-shadow .18s ease;cursor:default
+    }
+    .feature:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(10,102,194,0.06)}
+    .feature .icon{width:56px;height:56px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}
+
+    ul.obj{margin-top:8px;padding-left:18px;color:var(--muted)}
+
+    /* Registro */
+    .registro{
+      display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:start;margin-top:14px
+    }
+    @media (max-width:980px){.registro{grid-template-columns:1fr}}
+    .iframe-wrap{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 8px 22px rgba(8,28,52,0.05)}
+    iframe{width:100%;height:520px;border:0;border-radius:8px}
+
+    /* Chat del asistente LinguaLab - asistente inteligente */
+    .chat{
+      position:fixed;right:18px;bottom:18px;width:320px;max-width:90%;background:linear-gradient(180deg,#ffffff,#f4fbff);border-radius:14px;padding:12px;box-shadow:0 20px 40px rgba(3,20,45,0.12);z-index:1200
+    }
+    .chat .header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+    .chat .messages{height:200px;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:8px}
+    .msg{max-width:80%;padding:8px 10px;border-radius:10px}
+    .msg.user{align-self:flex-end;background:var(--accent);color:white}
+    .msg.bot{align-self:flex-start;background:#f1f8ff;color:var(--black);border:1px solid #e2f0ff}
+    .chat .input-row{display:flex;gap:8px;margin-top:8px}
+    .chat input{flex:1;padding:8px;border-radius:8px;border:1px solid #dfeffb}
+    .chat button{padding:8px 10px;border-radius:8px;background:var(--accent);color:white;border:0}
+
+    /* Footer */
+    footer{margin-top:28px;padding:18px 10px;color:var(--muted);font-size:14px;text-align:center}
+
+    /* Animations */
+    .fade-in{animation:fadeIn .7s ease both}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+    /* Accessible focus */
+    a:focus,button:focus,input:focus,textarea:focus{outline:3px solid rgba(10,102,194,0.18);outline-offset:3px}
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Sección Hero -->
+    <section class="hero">
+      <div class="hero-card fade-in" role="region" aria-labelledby="hero-title">
+        <h1 id="hero-title">LinguaLab – Plataforma de Prácticas Multilingües</h1>
+        <p class="subtitle">La Universidad Global Europea presenta LinguaLab, una plataforma digital para apoyar a estudiantes internacionales mediante actividades guiadas, tutorías y retos semanales.</p>
+
+        <div class="cta-row">
+          <a class="btn" href="#registro">Quiero participar</a>
+          <a class="btn secondary" href="#que-es">Saber más</a>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted);font-size:14px">
+          <strong>Problema actual:</strong> No existe una página accesible donde los estudiantes conozcan el proyecto, se registren, reciban información automática e interactúen con un asistente inteligente.
+        </div>
+      </div>
+
+      <aside class="summary fade-in" aria-hidden="false">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h3>Resumen rápido</h3>
+          <span class="pill">Lanzamiento próximo</span>
+        </div>
+        <p style="color:var(--muted);font-size:14px">LinguaLab ofrece retos semanales, tutorías 1:1, materiales descargables y un asistente virtual que acompaña a los estudiantes durante su proceso de adaptación y práctica del idioma.</p>
+        <hr style="margin:12px 0;border:none;border-top:1px solid #eef6ff">
+        <div style="font-size:13px;color:var(--muted)"><strong>Universidad:</strong> Universidad Global Europea</div>
+      </aside>
+    </section>
+
+    <!-- Sección ¿Qué es LinguaLab? -->
+    <section id="que-es" class="section">
+      <div class="card">
+        <h2>¿Qué es LinguaLab?</h2>
+        <p style="margin-top:8px;color:var(--muted)">LinguaLab es una iniciativa de la Universidad Global Europea diseñada para acompañar a estudiantes internacionales en el aprendizaje de idiomas. La plataforma centraliza retos semanales, tutorías personalizadas, materiales y un asistente inteligente que utiliza el contexto del proyecto para resolver dudas y guiar a los participantes.</p>
+
+        <div style="margin-top:12px">
+          <h4>Contexto del caso</h4>
+          <p style="color:var(--muted);font-size:15px">El equipo detectó la ausencia de una página accesible que cumpla las funciones de información, registro, comunicación automática y soporte inteligente. LinguaLab busca cubrir estas necesidades creando un punto único de acceso.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Objetivos del programa -->
+    <section class="section">
+      <h2>Objetivos del programa</h2>
+      <div style="margin-top:10px" class="card-grid">
+        <div class="card">
+          <h3>Mejorar competencias comunicativas</h3>
+          <p class="obj">Desarrollar fluidez y confianza a través de prácticas guiadas y retos comunicativos semanales.</p>
+        </div>
+        <div class="card">
+          <h3>Acompañar la adaptación</h3>
+          <p class="obj">Ofrecer herramientas y tutorías para facilitar la integración académica y cultural en el país anfitrión.</p>
+        </div>
+        <div class="card">
+          <h3>Facilitar recursos automáticos</h3>
+          <p class="obj">Entregar información automática y personalizada mediante mensajes y un asistente inteligente.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Actividades y beneficios -->
+    <section class="section">
+      <h2>Actividades y beneficios</h2>
+      <div class="features" style="margin-top:12px">
+        <div class="feature">
+          <div class="icon">1</div>
+          <div>
+            <h4>Retos semanales de conversación</h4>
+            <p style="color:var(--muted);font-size:14px">Tareas breves y guiadas para practicar con compañeros y registrar progreso.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="icon">2</div>
+          <div>
+            <h4>Tutorías personalizadas</h4>
+            <p style="color:var(--muted);font-size:14px">Sesiones 1:1 con tutores capacitados para metas específicas de aprendizaje.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="icon">3</div>
+          <div>
+            <h4>Material descargable</h4>
+            <p style="color:var(--muted);font-size:14px">Guías, ejercicios y listas de vocabulario para repasar fuera de las sesiones.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="icon">4</div>
+          <div>
+            <h4>Acompañamiento 24/7 con asistente inteligente</h4>
+            <p style="color:var(--muted);font-size:14px">Un asistente virtual responde dudas frecuentes y orienta con el contexto del proyecto.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Registro -->
+    <section id="registro" class="section registro">
+      <div>
+        <h2>Registro</h2>
+        <p style="color:var(--muted);margin-top:8px">Regístrate para participar en LinguaLab. Completa el formulario oficial de la Universidad Global Europea.</p>
+
+        <!-- Pequeño formulario HTML local (opcional) para capturar interés rápido -->
+        <form id="quick-signup" class="card" style="margin-top:12px" onsubmit="handleQuickSignup(event)">
+          <label for="name">Nombre completo</label>
+          <input id="name" name="name" type="text" required style="width:100%;padding:10px;margin-top:6px;border-radius:8px;border:1px solid #ddeffb" />
+
+          <label for="email" style="margin-top:10px;display:block">Correo electrónico</label>
+          <input id="email" name="email" type="email" required style="width:100%;padding:10px;margin-top:6px;border-radius:8px;border:1px solid #ddeffb" />
+
+          <label for="lang" style="margin-top:10px;display:block">Idioma objetivo</label>
+          <select id="lang" name="lang" style="width:100%;padding:10px;margin-top:6px;border-radius:8px;border:1px solid #ddeffb">
+            <option value="ing">Inglés</option>
+            <option value="esp">Español</option>
+            <option value="fra">Francés</option>
+          </select>
+
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn" type="submit">Enviar interés</button>
+            <a class="btn secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSdSmok_YttLWqrtoouKNrh3jCTknDDpxqSRxk9XcOwSvKtB6w/viewform?usp=publish-editor" target="_blank" rel="noopener">Ir al formulario oficial</a>
+          </div>
+        </form>
+
+        <p style="color:var(--muted);font-size:13px;margin-top:10px">También puedes completar el formulario embebido a la derecha para un registro más detallado.</p>
+      </div>
+
+      <!-- Iframe de Google Forms proporcionado por el usuario -->
+      <div class="iframe-wrap">
+        <!-- Pega aquí tu iframe de Google Forms -->
+        <!-- En lugar del iframe directo, incrustamos el enlace dentro de un iframe para que el estudiante lo tenga ya listo. Si prefieres el iframe "embed" que genera Google Forms, reemplaza el src por el código embed. -->
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdSmok_YttLWqrtoouKNrh3jCTknDDpxqSRxk9XcOwSvKtB6w/viewform?usp=publish-editor" title="Formulario de registro LinguaLab"></iframe>
+      </div>
+    </section>
+
+    <!-- Sección Pie de página -->
+    <footer>
+      <div>Universidad Global Europea — Prototipo académico para el curso de Automatización de Procesos.</div>
+      <div style="margin-top:6px;color:var(--muted)">© <span id="year"></span> LinguaLab — Todos los derechos reservados (prototipo).</div>
+    </footer>
+
+  </div>
+
+  <!-- Chat simulado: asistente inteligente (versión del asistente) -->
+  <div class="chat" aria-live="polite" aria-label="Asistente LinguaLab">
+    <div class="header">
+      <div style="width:40px;height:40px;border-radius:999px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:white;font-weight:700">LL</div>
+      <div>
+        <div style="font-weight:700">Asistente LinguaLab</div>
+        <div style="font-size:12px;color:var(--muted)">Asistente LinguaLab en línea (versión del asistente)</div>
+      </div>
+    </div>
+    <div class="messages" id="messages">
+      <div class="msg bot">¡Hola! Soy el asistente de LinguaLab — pregunta algo sobre el proyecto o el registro.</div>
+    </div>
+    <div class="input-row">
+      <input id="chat-input" placeholder="Escribe tu pregunta..." aria-label="Escribe tu pregunta" />
+      <button id="chat-send">Enviar</button>
+    </div>
+  </div>
+
+  <script>
+    // Script pequeño para la versión del asistente: fecha automática y comportamientos básicos
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Manejar formulario rápido (no envía a servidor; muestra notificación)
+    function handleQuickSignup(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      // Simulación: mostrar alerta amigable
+      alert('Gracias, ' + name + '! Hemos registrado tu interés. Revisa tu correo: ' + email + '. También puedes completar el formulario oficial.');
+      e.target.reset();
+    }
+
+    // Chat simulado con respuestas basadas en palabras clave
+    const messagesEl = document.getElementById('messages');
+    const input = document.getElementById('chat-input');
+    const send = document.getElementById('chat-send');
+
+    function botReply(text){
+      const el = document.createElement('div');
+      el.className='msg bot';
+      el.textContent = text;
+      messagesEl.appendChild(el);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function userMsg(text){
+      const el = document.createElement('div');
+      el.className='msg user';
+      el.textContent = text;
+      messagesEl.appendChild(el);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    send.addEventListener('click', ()=>{
+      const v = input.value.trim();
+      if(!v) return;
+      userMsg(v);
+      // simples reglas heurísticas
+      setTimeout(()=>{
+        const q = v.toLowerCase();
+        if(q.includes('registro')||q.includes('inscrib')){
+          botReply('Para registrarte, completa el formulario oficial o usa el botón "Quiero participar". ¿Quieres que abra el formulario?');
+        } else if(q.includes('tutor')||q.includes('tutoría')){
+          botReply('Las tutorías son personalizadas. Indica tu idioma objetivo y nivel en el formulario para que te asignemos un tutor.');
+        } else if(q.includes('reto')||q.includes('semana')){
+          botReply('Cada semana publicamos un reto de conversación con guía y material de apoyo. Puedes ver y registrarte en la plataforma cuando esté disponible.');
+        } else if(q.includes('horario')||q.includes('disponible')){
+          botReply('Los tutores ofrecen franjas flexibles; al completar el formulario, selecciona tus preferencias horarias.');
+        } else {
+          botReply('Gracias por tu pregunta. Este es un versión del asistente: para información completa, visita el formulario o contacta al equipo de la Universidad Global Europea.');
+        }
+      },700);
+
+      input.value='';
+    });
+
+    input.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ send.click(); } })
+
+  </script>
+</body>
+</html>
